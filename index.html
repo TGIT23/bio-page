@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tlotlo</title>
+</head>
+
+
+<style>
+    .navbar {
+  display: flex;
+  background-color: #3a3a3a;
+  padding: 30px;
+  justify-content: space-around;
+  border: 100px #9E1B32;
+  border-radius: 30px;
+  border-bottom: 10px solid #9E1B32;
+  border-top: 10px solid #9E1B32;
+  border-right: 10px solid #9E1B32;
+  border-left: 10px solid #9E1B32;
+  gap: 10px;
+  align-items: center;
+  
+}
+.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.nav-link:hover {
+  background-color: #9E1B32;
+  border-radius: 4px;
+}
+
+.active {
+  border-bottom: 3px solid #9E1B32;
+  
+}
+img {
+            display: block;
+            border-radius: 0px;
+            justify-content: right;
+            
+        }
+
+.image {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  background-color: #3a3a3a; 
+  font-style: italic; 
+  font-size: larger;
+  font-weight: bold;
+  padding-bottom: 20px;
+  
+}
+
+.clickable{
+    display: flex;
+    justify-content: center;
+    font-weight: bold;
+    padding: 20px;
+    color: #9E1B32;
+}
+.clickable a {
+  background-color: #9E1B32; 
+  color: white;              
+  padding: 12px 24px;        
+  text-decoration: none;     
+  font-weight: bold;
+  border-radius: 8px;        
+  
+}
+
+.clickable a:hover {
+  background-color: #3a3a3a; 
+}
+.paragraph{
+color: black;
+border-radius: 20px;
+padding: 10px;
+justify-content: center;
+align-items: center;
+
+}
+.lists{
+  background-color: #3a3a3a;
+  display: flex;
+  justify-content: center;
+  font-style: italic; 
+  font-size: larger;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-link {
+    padding: 12px 16px;
+    width: 100%;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 16px;
+}
+.project-card {
+  background-color: #9E1B32;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  
+}
+
+
+.project-card:hover {
+  background-color: #3a3a3a;
+  transform: translateY(-8px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+   
+}
+
+.project-card:active {
+  transform: scale(0.95);
+}
+
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  padding: 16px;
+  margin: 0 auto;
+  
+}
+ 
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
+  padding: 10px;
+  border: 2px solid #999999;
+  border-radius: 4px;
+  font-size: 16px;
+}
+ 
+#contactForm input:focus,
+#contactForm textarea:focus {
+  outline: none;
+  border-color: #9E1B32;
+}
+ 
+#contactForm button {
+  background-color: #3a3a3a;
+  color: #ffffff;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+ 
+#contactForm button:hover {
+  background-color: #9E1B32;
+}
+
+a:focus,
+button:focus {
+  outline: 3px solid #9E1B32;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+}
+
+
+.filter-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:20px;
+}
+
+.filter-buttons button{
+    background:#9E1B32;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.filter-buttons button:hover{
+    background:#3a3a3a;
+}
+
+
+body.dark{
+background-color:#121212;
+color:white;
+}
+ 
+body.dark .navbar{
+background-color:#222;
+}
+ 
+body.dark .lists,
+body.dark .list{
+background-color:#222;
+}
+ 
+body.dark .project-card{
+background-color:#444;
+}
+ 
+body.dark .project-card:hover{
+background-color:#666;
+}
+ 
+body.dark a{
+color:white;
+}
+
+</style>
+
+
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+        <img src="logo.jpg" alt="" width="100" height="100">
+  <a href="index.html" class="nav-link active">Home</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="projects.html" class="nav-link">Projects</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+
+  <button id="darkModeBtn">
+    Dark Mode
+</button>
+
+</nav>
+
+    
+    <h1 style="text-align: center; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: black;">Tlotlo Phiri</h1>
+
+  </header>
+
+ <main id="main">
+<p style="text-align: center; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serifsss">Hello, I am an intern training in Systems Development. My basic skills are:</p>
+
+<div class="lists">
+<ul style="color: white;">
+    <li>Web Development</li>
+    <li>HTML Structure</li>
+    <li>CSS Consolidation</li>
+    <li>JavaScript for Interactivity</li>
+</ul>
+</div>
+
+<div class="image">
+  <img src="logo.jpg" alt="Intern Photo" width="100" height="100">
+</div>
+
+<div class="paragraph">
+<p style="text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">I am excited to learn more about web development & building user-friendly applications.</p>
+</div>
+
+<div class="clickable">
+<a href="about.html">Check Out My Portfolio</a>
+</div>
+
+<div class="list">
+  <h2 style="color: white;">Contact Details</h2>
+<ol style="color: white;">
+    <li>0723459812</li>
+    <li>mymail@gmail.com</li>
+</ol>
+</div>
+
+<div class="filter-buttons">
+    <button onclick="filterProjects('All')">All</button>
+    <button onclick="filterProjects('HTML')">HTML</button>
+    <button onclick="filterProjects('CSS')">CSS</button>
+</div>
+
+<section class="projects-grid" id="projectsGrid"></section>
+
+
+<section id="contact">
+  <h2 style="text-align: center;">Contact Me</h2>
+  <form id="contactForm">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required minlength="2">
+ 
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required placeholder="you@example.com">
+ 
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option value="general">General question</option>
+      <option value="project">Project idea</option>
+      <option value="feedback">Feedback</option>
+    </select>
+ 
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
+    <p id="charCount">0 characters</p>
+ 
+    <button type="submit">Send</button>
+  </form>
+  <p id="formMessage" role="status"></p>
+
+</section>
+
+ </main>
+
+<footer>
+    <p style="text-align:center;">&copy; 2026 Tlotlo Phiri</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
